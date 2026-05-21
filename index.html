@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harness Engineering Curriculum v2 — Review</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface-2: #f4f4f5;
+    --border: #e4e4e7;
+    --text: #18181b;
+    --text-muted: #71717a;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --code-bg: #f4f4f5;
+    --max-width: 880px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+  }
+  .title-banner {
+    padding: 32px 24px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .title-banner .container { max-width: var(--max-width); margin: 0 auto; }
+  .title-banner h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .title-banner .subtitle { color: var(--text-muted); font-size: 15px; margin: 0; }
+  .meta-row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; }
+  .meta-row span { color: var(--text-muted); }
+  .meta-row strong { color: var(--text); font-weight: 500; }
+  .status-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; background: var(--accent-soft); color: var(--accent); }
+
+  nav.toc {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  nav.toc .container { max-width: var(--max-width); margin: 0 auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  nav.toc a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+  }
+  nav.toc a:hover { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-soft); }
+
+  main { max-width: var(--max-width); margin: 0 auto; padding: 32px 24px; }
+
+  section { margin-bottom: 48px; scroll-margin-top: 16px; }
+  section > h2 {
+    font-size: 22px;
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    letter-spacing: -0.01em;
+  }
+  section h3 { font-size: 18px; margin: 24px 0 12px; }
+  section h4 { font-size: 16px; margin: 20px 0 10px; font-weight: 600; }
+  p { margin: 0 0 12px; }
+
+  .callout {
+    padding: 16px 20px;
+    border-radius: 8px;
+    border-left: 4px solid;
+    margin: 16px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .callout.tldr     { border-left-color: var(--accent); background: var(--accent-soft); }
+  .callout.warn     { border-left-color: var(--warn); background: var(--warn-soft); }
+  .callout.danger   { border-left-color: var(--danger); background: var(--danger-soft); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout strong { font-weight: 600; }
+
+  ul, ol { padding-left: 22px; margin: 0 0 12px; }
+  li { margin-bottom: 4px; }
+  li code, p code, td code { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; font-family: "SF Mono", Menlo, Consolas, monospace; }
+
+  pre {
+    background: var(--code-bg);
+    padding: 12px 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.5;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    border: 1px solid var(--border);
+  }
+  pre code { background: transparent; padding: 0; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: var(--surface-2); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  .anchor {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85em;
+    margin-left: 8px;
+    opacity: 0;
+  }
+  h2:hover .anchor, h3:hover .anchor { opacity: 1; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+  details > summary {
+    cursor: pointer;
+    font-weight: 600;
+    user-select: none;
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "▸  "; color: var(--text-muted); }
+  details[open] > summary::before { content: "▾  "; color: var(--accent); }
+  details[open] { background: var(--bg); }
+
+  .decision-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .decision {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .decision h4 { margin: 0 0 6px; font-size: 15px; }
+  .decision .why { color: var(--text-muted); font-size: 13px; margin: 0 0 8px; }
+  .decision .rationale { font-size: 14px; }
+  .decision .tag {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-left: 6px;
+  }
+  .tag.locked { background: var(--accent-soft); color: var(--accent); }
+  .tag.review { background: var(--warn-soft); color: var(--warn); }
+
+  .timeline {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+  .timeline .phase-row { display: grid; grid-template-columns: 80px 1fr 140px; gap: 12px; padding: 2px 0; }
+  .timeline .phase-row.header { font-weight: 600; border-bottom: 1px solid var(--border); margin-bottom: 6px; padding-bottom: 6px; }
+  .timeline .phase-row .label { font-weight: 600; }
+  .timeline .ship { color: var(--accent); font-weight: 600; }
+
+  .risk-row { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--border); }
+  .risk-row:last-child { border-bottom: none; }
+  .risk-row .risk-name { font-weight: 600; }
+  .risk-row .mitigation { color: var(--text-muted); font-size: 14px; }
+
+  blockquote {
+    margin: 12px 0;
+    padding: 8px 16px;
+    border-left: 3px solid var(--border);
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  footer { color: var(--text-muted); font-size: 12px; padding: 24px; text-align: center; border-top: 1px solid var(--border); }
+
+  @media (max-width: 720px) {
+    .title-banner h1 { font-size: 22px; }
+    main { padding: 24px 16px; }
+    section > h2 { font-size: 19px; }
+    .risk-row, .timeline .phase-row { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    nav.toc { display: none; }
+    details[open] { background: white; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<header class="title-banner">
+  <div class="container">
+    <h1>Harness Engineering Curriculum v2</h1>
+    <p class="subtitle">Reviewer-optimized brief for senior SWEs · 6-month curriculum bridging from current state → published agentic-failure-mode research</p>
+    <div class="meta-row">
+      <span><strong>Status:</strong> <span class="status-pill">Draft · Awaiting Review</span></span>
+      <span><strong>Date:</strong> 2026-05-20</span>
+      <span><strong>Author:</strong> Keeks</span>
+      <span><strong>Full markdown:</strong> <a href="./spec.md">.md (1231 lines)</a></span>
+    </div>
+  </div>
+</header>
+
+<section style="background: #fef3c7; border-bottom: 1px solid #f59e0b; padding: 16px 24px;">
+  <div style="max-width: 880px; margin: 0 auto;">
+    <strong style="color: #b45309;">Revisions applied 2026-05-20 (post-review)</strong>
+    <p style="margin: 8px 0 0; font-size: 14px;">Spec updated after parallel reviews by <em>Oracle</em> (architectural) and <em>Momus - Plan Critic</em> (adversarial). Applied revisions:</p>
+    <ul style="font-size: 14px; margin: 8px 0 0; padding-left: 22px;">
+      <li><strong>C1</strong>: Phase A scope cuts — KPI Garden baselines demoted to smoke test (full matrix → B1/B7); transformer training optional; 4 deep papers instead of 10</li>
+      <li><strong>C2</strong>: Reviewer sourcing starts at <strong>Sprint A2</strong> (not B1+); 2 reviewers + paid review as planned redundancy</li>
+      <li><strong>M1</strong>: Wednesday <strong>2-hr math-debt repay block</strong> non-negotiable whenever debt log has entries</li>
+      <li><strong>M2</strong>: Gate 3 extended with <strong>reproducibility packaging</strong> (lockfile, run commands, seed policy, one-command rerun)</li>
+      <li><strong>M3</strong>: Sprint 0 stays as drafted (10 weekdays + 2 Saturdays); user pushback accepted</li>
+      <li><strong>M4</strong>: <strong>Headliner paper positions KPI Garden as primary</strong>; Lachesis + Samsara instruments framed as suite-architecture-validation appendix</li>
+      <li><strong>M5</strong> (new): <strong>Return-to-Work Minimal Reset Protocol</strong> (§8.5) — 30-min day-after-a-miss small-win procedure. Profile.md Rule 12.</li>
+      <li><strong>M6</strong> (new): <strong>Pre-Authorized Paper Pivot</strong> (§6.7) — if KPI Garden's Proxy Gap is too noisy, paper becomes "signal-to-noise characterization" as equal-credit win condition</li>
+      <li><strong>M7</strong> (new): <strong>Single-Instrument Minimum Viable Headliner</strong> (§4.4) — KPI Garden + 1 baseline + 1 harness-condition axis + 1 killer figure as floor; everything else upside</li>
+      <li><strong>B5 retained</strong> — kernel literacy sidetrack stays in critical path (user override of Oracle "cut" recommendation; existing "skip if behind" framing relied on)</li>
+    </ul>
+    <p style="margin: 8px 0 0; font-size: 13px; color: #71717a;">For deep changes: see updated <a href="./spec.md">.md spec</a> sections §4.4, §6.7, §7.0, §8.2.6, §8.5, §13.6, §13.7, profile Rule 12.</p>
+  </div>
+</section>
+
+<nav class="toc">
+  <div class="container">
+    <a href="#tldr">TL;DR</a>
+    <a href="#decisions">Key Decisions</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#risks">Top Risks</a>
+    <a href="#changes">v1 → v2 Diff</a>
+    <a href="#review-asks">Reviewer Asks</a>
+    <a href="#deep-content">Full Spec</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="tldr">
+<h2>TL;DR <a href="#tldr" class="anchor">#</a></h2>
+
+<div class="callout tldr">
+<p><strong>Goal:</strong> In 6 months (calendar end ≈ <code>2026-11-22</code>), be credibly publishing arxiv preprints on agentic failure modes — frontier-lab hireable AND/OR commercially shopping Gamebench (a diagnostic agent-eval suite).</p>
+<p><strong>Terminal artifacts:</strong> 2 arxiv preprints (Lachesis silence-battery + Gamebench v1) + public <code>gamebench</code> repo with 3 instruments + Pallas kernel writeup + 10M Jax transformer + DPO from-scratch + interview-ready system design + 1-page research statement.</p>
+<p><strong>Budget:</strong> ~30 hrs/week (4 hrs/day weekday + 8 hrs Saturday + Sunday rest). DSA runs in parallel at ~5-6 hrs/week (60-day stretched rubric).</p>
+<p><strong>Differentiator from v1:</strong> Headliner-first (Gamebench is the spine, not Spiral 5 afterthought). Agent-Work specialization (not balanced). Math integrated, not standalone. Output slowdown resistance baked in. Publication safety protocol against arxiv AI-ban policy.</p>
+</div>
+
+<h3>Architecture in one diagram</h3>
+<pre><code>GAMEBENCH = Headliner (umbrella thesis: agentic failure modes)
+├── KPI Garden v1 (Goodharting / proxy-trap instrument)   ← May 12 spec; needs impl
+├── Pragmatic-Failure Instrument                          ← folded from Lachesis silence-battery
+├── Exploration-Failure Instrument                        ← folded from Samsara fog-discovery
+└── Cross-instrument harness-effect infrastructure</code></pre>
+
+<h3>Three phases, eight 7-day sprints each</h3>
+<pre><code>Sprint 0  ── 2 weeks            ── lockin v2-revised app refresh
+Phase A   ── Months 1-2 (8 sp)  ── Ramp + parallel experiments → Lachesis arxiv draft
+Phase B   ── Months 3-4 (8 sp)  ── Consolidate into Gamebench suite → Lachesis LIVE
+Phase C   ── Months 5-6 (8 sp)  ── Publish + portfolio + interview-ready → Gamebench LIVE</code></pre>
+
+</section>
+
+<section id="decisions">
+<h2>Key Architectural Decisions <a href="#decisions" class="anchor">#</a></h2>
+
+<p>Each decision below was deliberately chosen after exploring 2-3 alternatives. Marked <span class="tag locked">locked</span> if user-approved during brainstorm, <span class="tag review">review</span> if open to reviewer pushback.</p>
+
+<div class="decision-grid">
+
+  <div class="decision">
+    <h4>D1. Specialize on Agent Work, not Kernels <span class="tag locked">locked</span></h4>
+    <p class="why">Vlad Feinberg's "How to Land a Frontier Lab Job" (May 10 2026) presents two paths: kernels (below LLM stack) or agent work (above). Author's existing projects (Samsara, Lachesis, Gamebench) are agent-work-adjacent.</p>
+    <p class="rationale">Specialize on Agent Work as the spine. Add Kernels as <em>literacy sidetrack</em> (Phase B5 — one sprint with Flash Attention + Pallas exercise). Avoids competing with CS PhDs in kernel-land while preserving conversational fluency.</p>
+  </div>
+
+  <div class="decision">
+    <h4>D2. Math integrated into the spine, not standalone <span class="tag locked">locked</span></h4>
+    <p class="why">Original spec had a Math Ramp sprint. That parked at Day 3 on 2026-05-17 under deadline pressure (the output slowdown event).</p>
+    <p class="rationale">No standalone math sprint. Math gets paid back via Scaling Book exercises (Vlad's "every single exercise"), Chinchilla derivation, 10M transformer build, Cohen's κ derivation for Lachesis stats. <strong>6 debt-catcher mechanisms</strong> prevent gaps from hiding behind AI assistance: close-book gates, math-debt log (cap 3), "math underneath" sections, retrieval cards, weekly Oracle critique, principled remediation escalation.</p>
+  </div>
+
+  <div class="decision">
+    <h4>D3. Gamebench as headliner; Lachesis + Samsara fold in as instruments <span class="tag locked">locked</span></h4>
+    <p class="why">Gamebench has the strongest unified thesis (Goodharting/proxy-trap eval) and an ICLR-grade spec already written (May 12 2026). Lachesis silence-battery and Samsara fog-discovery are domain-specific phenomena that fit gamebench's "diagnostic instruments" framing.</p>
+    <p class="rationale">Three instruments under one umbrella thesis = stronger paper than three disconnected ones. Phase A finishes Lachesis + Samsara as standalone artifacts (arxiv preprint #1 + tech report); Phase B refactors them into <code>PragmaticFailureInstrument</code> and <code>ExplorationFailureInstrument</code>; Phase C ships the Gamebench v1 paper as the headliner.</p>
+  </div>
+
+  <div class="decision">
+    <h4>D4. Daily rhythm: 4 hr weekday + 8 hr Saturday + Sunday rest <span class="tag locked">locked</span></h4>
+    <p class="why">Author may start a job soon. Output slowdown resistance is the highest design goal (Sprint 1 parked under deadline pressure 3 days ago).</p>
+    <p class="rationale">Total ~30 hrs/week. DSA inside same budget at ~5-6 hrs/week (alternating light/heavy weekdays + Saturday mock OA). Saturday absorbs the heavy ship work (preprint writeups, KPI Garden modules, Pallas kernel work). Sunday is sacred — no checkins, no commits, no DSA. Sprint cadence stays at 5 weekdays + Saturday lab day + Sunday boundary.</p>
+  </div>
+
+  <div class="decision">
+    <h4>D5. Arxiv-first publication strategy <span class="tag locked">locked</span></h4>
+    <p class="why">ICLR 2026 deadline already past (was Sept 2025). NeurIPS 2026 main also past. Venue-chasing under a 6-month constraint creates the same single-deadline pressure that caused the original output slowdown.</p>
+    <p class="rationale">Drop arxiv preprints when ready; venue submission becomes opportunistic post-arxiv. Matches Vlad's "public github repo widely adopted" framing — public artifact gates the signal, not venue gatekeeping. Lachesis arxiv targeted early Phase B (Month ~2.5); Gamebench arxiv targeted early Phase C7 (Month ~5.5).</p>
+  </div>
+
+  <div class="decision">
+    <h4>D6. Publication Safety Protocol — 6 gates incl. mandatory human reviewer + 7-day cooling <span class="tag locked">locked</span></h4>
+    <p class="why">Ars Technica (May 15 2026) reported arxiv now bans submitters of "AI-generated hallucinations" (hallucinated refs, LLM meta-comments, placeholders) for 1 year + permanent peer-review requirement post-ban. Author relies heavily on AI assistance.</p>
+    <p class="rationale">Every arxiv submission passes 6 gates: Pre-Writing Check (Gate 0), Citation Verification, AI-Residue Scrub (literal grep for LLM tells), Math + Reproducibility, Human Peer Review (NOT Oracle), 7-day Cooling-Off. Authorship signoff mandatory. Adds ~7 days to A8 and C5 calendars; both preprints still live by Month 6. Hardest piece: securing the human reviewer (aspirational — build relationships during Phase B Twitter engagement).</p>
+  </div>
+
+  <div class="decision">
+    <h4>D7. Sprint 0 (2-week bridge): lockin v2-revised app fork <span class="tag locked">locked</span></h4>
+    <p class="why">Author has existing daily-driver app (<code>lockin/</code> v1, built) + a v2 spec (LC tracker + editor + rubric reader) never built. Reported the v1 feels "janky slog."</p>
+    <p class="rationale">10 weekdays + 2 Saturdays before Phase A starts. Merges v2 features with responsive layout. Hard constraints: no new features beyond v2 spec, markdown remains source of truth, skip-with-friction stays. If editor pane incomplete by Day 10, parking-lot it. If author decides mid-Sprint 0 the fork isn't worth it, fall back to v1; Phase A1 starts on schedule.</p>
+  </div>
+
+</div>
+</section>
+
+<section id="timeline">
+<h2>Phase Timeline <a href="#timeline" class="anchor">#</a></h2>
+
+<div class="timeline">
+<div class="phase-row header"><span class="label">Phase</span><span>Theme</span><span>Calendar</span></div>
+<div class="phase-row"><span class="label">Bridge</span><span>Sprint 2 wrap-up + Sprint 0 prep</span><span>2026-05-21 → 05-24</span></div>
+<div class="phase-row"><span class="label">Sprint 0</span><span>lockin v2-revised app fork</span><span>2026-05-25 → 06-07</span></div>
+<div class="phase-row"><span class="label">A1</span><span>Lachesis stats + RL workshop annotation</span><span>2026-06-08 → 06-14</span></div>
+<div class="phase-row"><span class="label">A2</span><span>Lachesis preprint v0.1 + Samsara audit</span><span>2026-06-15 → 06-21</span></div>
+<div class="phase-row"><span class="label">A3</span><span>Jax + Scaling Book + KPI Garden scaffold</span><span>2026-06-22 → 06-28</span></div>
+<div class="phase-row"><span class="label">A4</span><span>Scaling Book ch 3-4 + Lachesis polish</span><span>2026-06-29 → 07-05</span></div>
+<div class="phase-row"><span class="label">A5</span><span>10M transformer + KPI Garden engine</span><span>2026-07-06 → 07-12</span></div>
+<div class="phase-row"><span class="label">A6</span><span>Addition task training + scenarios</span><span>2026-07-13 → 07-19</span></div>
+<div class="phase-row"><span class="label">A7</span><span>Chinchilla derivation + Samsara report</span><span>2026-07-20 → 07-26</span></div>
+<div class="phase-row"><span class="label">A8</span><span>Lachesis draft v1 + KPI Garden baselines</span><span>2026-07-27 → 08-02</span></div>
+<div class="phase-row"><span class="label">B1</span><span>KPI Garden v1 done + Lachesis submission</span><span>2026-08-03 → 08-09</span></div>
+<div class="phase-row"><span class="label ship">→ ship</span><span class="ship">Lachesis arxiv LIVE</span><span class="ship">≈ 2026-08-12</span></div>
+<div class="phase-row"><span class="label">B2</span><span>Lachesis → PragmaticFailureInstrument</span><span>2026-08-10 → 08-16</span></div>
+<div class="phase-row"><span class="label">B3</span><span>Samsara → ExplorationFailureInstrument</span><span>2026-08-17 → 08-23</span></div>
+<div class="phase-row"><span class="label">B4</span><span>Cross-instrument harness infra</span><span>2026-08-24 → 08-30</span></div>
+<div class="phase-row"><span class="label">B5</span><span>Kernel literacy sidetrack (Flash Attn + Pallas)</span><span>2026-08-31 → 09-06</span></div>
+<div class="phase-row"><span class="label">B6</span><span>Post-training depth (DPO + RLHF)</span><span>2026-09-07 → 09-13</span></div>
+<div class="phase-row"><span class="label">B7</span><span>KPI Garden baselines run + findings</span><span>2026-09-14 → 09-20</span></div>
+<div class="phase-row"><span class="label">B8</span><span>Cross-instrument experiments + Phase B retro</span><span>2026-09-21 → 09-27</span></div>
+<div class="phase-row"><span class="label">C1</span><span>Math-debt repay + paper outline + Related Work</span><span>2026-09-28 → 10-04</span></div>
+<div class="phase-row"><span class="label">C2</span><span>Paper draft v0.1 (Intro + Methods)</span><span>2026-10-05 → 10-11</span></div>
+<div class="phase-row"><span class="label">C3</span><span>Paper draft v0.2 + additional experiments</span><span>2026-10-12 → 10-18</span></div>
+<div class="phase-row"><span class="label">C4</span><span>Repo polish + Prime Intellect engagement</span><span>2026-10-19 → 10-25</span></div>
+<div class="phase-row"><span class="label">C5</span><span>Paper draft v1 + Gates 1-4 cleared</span><span>2026-10-26 → 11-01</span></div>
+<div class="phase-row"><span class="label">C6</span><span>ML system design + Gamebench submission</span><span>2026-11-02 → 11-08</span></div>
+<div class="phase-row"><span class="label ship">→ ship</span><span class="ship">Gamebench arxiv LIVE</span><span class="ship">≈ 2026-11-11</span></div>
+<div class="phase-row"><span class="label">C7</span><span>Research discussion prep</span><span>2026-11-09 → 11-15</span></div>
+<div class="phase-row"><span class="label">C8</span><span>Application push + commercial outreach + retro</span><span>2026-11-16 → 11-22</span></div>
+</div>
+
+</section>
+
+<section id="risks">
+<h2>Top Risks &amp; Mitigations <a href="#risks" class="anchor">#</a></h2>
+
+<div class="risk-row">
+  <div class="risk-name">Job starts mid-curriculum</div>
+  <div class="mitigation"><strong>Mitigation:</strong> profile.md Rule 9 — pause 1 weekday, replan in <code>.etudes/replans/</code>. Phases stretch proportionally. Not silent absorption.</div>
+</div>
+
+<div class="risk-row">
+  <div class="risk-name">arxiv ban event (AI residue undetected)</div>
+  <div class="mitigation"><strong>Mitigation:</strong> 6-gate Publication Safety Protocol (§13) + authorship signoff. Recoverable via peer-review track if banned. Highest-friction piece is securing a human reviewer (Gate 4).</div>
+</div>
+
+<div class="risk-row">
+  <div class="risk-name">Math debt compounds (hidden gaps behind AI)</div>
+  <div class="mitigation"><strong>Mitigation:</strong> Cap of 3 active debts; weekly Oracle critique; "math underneath" sections mandatory on every preprint + experimental claim. Escalation to 5-day remediation sprint if 8+ debts.</div>
+</div>
+
+<div class="risk-row">
+  <div class="risk-name">Output slowdown / sprint-park repeat (Day-3 failure pattern)</div>
+  <div class="mitigation"><strong>Mitigation:</strong> Drop to 3 hrs that day; log to <code>off-sprint.md</code>; don't power through. Saturday lab day absorbs heavy ship work so weekdays don't carry sprint-killer load.</div>
+</div>
+
+<div class="risk-row">
+  <div class="risk-name">KPI Garden v1 scope overflow</div>
+  <div class="mitigation"><strong>Mitigation:</strong> A5-A8 ship engine + scenarios + baselines only. Trace analysis + statistical infrastructure deferred to Phase B1. Kill criterion: if A8 doesn't land baselines, push to B1 explicitly.</div>
+</div>
+
+<div class="risk-row">
+  <div class="risk-name">Human peer reviewer unavailable (Gate 4 friction)</div>
+  <div class="mitigation"><strong>Mitigation:</strong> Build relationships during Phase B+ Twitter engagement; paid review service fallback (Rubriq, Peer Communities In); otherwise paper sits — no unilateral submission.</div>
+</div>
+
+<div class="risk-row">
+  <div class="risk-name">Pallas kernel learning curve steeper than budget</div>
+  <div class="mitigation"><strong>Mitigation:</strong> B5 fallback explicit — if no working speedup by Saturday 6pm, ship Flash Attention paper writeup + roofline analysis instead. Kernel-literacy box checked either way.</div>
+</div>
+
+<div class="risk-row">
+  <div class="risk-name">"Plan v3 = I rest" (post-curriculum drift)</div>
+  <div class="mitigation"><strong>Mitigation:</strong> C8 retro explicitly forbids "rest" as the only Month-7 plan. Continuation: next paper / v2 instrument / pivot — something with momentum. Rest is day-level, not quarter-level.</div>
+</div>
+
+</section>
+
+<section id="changes">
+<h2>v1 → v2 Diff <a href="#changes" class="anchor">#</a></h2>
+
+<p>What's changed between the 2026-03-31 v1 spec and this v2:</p>
+
+<table>
+<thead><tr><th>Dimension</th><th>v1 (deprecated)</th><th>v2 (this spec)</th></tr></thead>
+<tbody>
+<tr><td>Specialization</td><td>Balanced (PyTorch breadth-first)</td><td>Agent Work primary, Kernels secondary literacy</td></tr>
+<tr><td>Headliner</td><td>None — 6 spirals of equal weight</td><td>Gamebench (KPI Garden + 2 derived instruments)</td></tr>
+<tr><td>Stack</td><td>Karpathy/Raschka (PyTorch)</td><td>Jax + Scaling Book + Pallas (frontier-lab style)</td></tr>
+<tr><td>Math approach</td><td>Standalone Math Ramp sprint (parked)</td><td>Integrated into spine; debt-catchers prevent gaps</td></tr>
+<tr><td>Timeline</td><td>20 weeks, 5+ hrs/day full-time</td><td>~6 months + 2-week Sprint 0; 30 hrs/week</td></tr>
+<tr><td>DSA</td><td>Not specified — separate concern</td><td>Parallel 60-day stretched rubric + interview-mode mocks (§9)</td></tr>
+<tr><td>Publication</td><td>Residency applications at week 20</td><td>2 arxiv preprints (Month 2.5 + Month 5.5); 6-gate publication safety protocol</td></tr>
+<tr><td>Output slowdown resistance</td><td>Implicit ("Day 3 failure" not mentioned)</td><td>Explicit: 8 named failure modes + structural guards (§4.4)</td></tr>
+<tr><td>External-facing identity</td><td>"Active Twitter" mentioned in passing</td><td>Detailed cadence (§12); cold-outreach template; ~12-15 visible artifacts</td></tr>
+<tr><td>Commercial path</td><td>None</td><td>Pilot-offer track parallel to hiring track (per gamebench positioning doc)</td></tr>
+<tr><td>Sprint 0 (app refresh)</td><td>N/A</td><td>2-week lockin v2-revised before Phase A</td></tr>
+<tr><td>profile.md rules</td><td>5 rules</td><td>11 rules (additions for Saturday lab day, pilot trigger, DSA mastery overrun, job-start trigger, Sunday sacred, publication safety)</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section id="review-asks">
+<h2>What I'd Most Value Reviewer Pushback On <a href="#review-asks" class="anchor">#</a></h2>
+
+<div class="callout warn">
+<p><strong>Calibration question 1 — Is Phase A's load realistic at 30 hrs/week?</strong></p>
+<p>Phase A asks for: Lachesis preprint writeup (~25 hrs), Samsara writeup (~12 hrs), KPI Garden engine + 3 scenarios + 4 baselines (~60 hrs minimum), Scaling Book ch 1-4 exercises (~15 hrs), 10M Jax transformer + Chinchilla derivation (~16 hrs), 10 canonical papers read+derived (~15 hrs). That's ~143 hrs in ~224 budget hrs (DSA 80 hrs separate). Probably too tight. Where would you scope-cut?</p>
+</div>
+
+<div class="callout warn">
+<p><strong>Calibration question 2 — Is the Gate 4 (mandatory human peer reviewer) realistic for an unaffiliated researcher?</strong></p>
+<p>If author can't secure a non-AI peer reviewer for the Lachesis preprint, the spec says "paper sits." Is that the right default, or should there be an escalation valve (e.g., paid review service auto-triggered after 14 days of no reviewer)?</p>
+</div>
+
+<div class="callout warn">
+<p><strong>Calibration question 3 — Is the Sprint 0 lockin-fork 2 weeks justifiable infrastructure overhead?</strong></p>
+<p>10 weekdays + 2 Saturdays before Phase A starts is ~70 hrs on an app the author will use to drive their own curriculum. Alternative: skip Sprint 0, use v1 unmodified, save 70 hrs for Phase A. Is the "janky slog" friction worth 2 weeks of build, or is this premature optimization?</p>
+</div>
+
+<div class="callout warn">
+<p><strong>Calibration question 4 — Is "Gamebench as umbrella + 2 derived instruments" actually a stronger paper than 3 separate papers?</strong></p>
+<p>Folding Lachesis (Gricean pragmatics on LLMs) and Samsara (fog-discovery in spatial games) into Gamebench's KPI-Garden-led "agentic failure modes" suite is the core design bet. The instruments are domain-different. Does the umbrella framing hold up under reviewer scrutiny, or do the three thematic threads dilute each other?</p>
+</div>
+
+<div class="callout warn">
+<p><strong>Calibration question 5 — Is the math-debt cap of 3 the right friction level?</strong></p>
+<p>3 = aggressive; forces frequent repay. 5 = more workable; risks gaps compounding. The original draft had 5; user requested 3. Is 3 sustainable or will it create churn that itself becomes a parking signal?</p>
+</div>
+
+</section>
+
+<section id="deep-content">
+<h2>Full Spec (Expandable) <a href="#deep-content" class="anchor">#</a></h2>
+
+<p>Section anchors map to the full markdown spec. Click to expand summaries; follow links for full text.</p>
+
+<details>
+<summary>§1. One-Line Wedge</summary>
+<p>A 6-month, agent-work-spined curriculum that bridges from current skill (technical PM with weak math, AI-assisted shipping, 2 weeks of LC ramp, three agent-work-adjacent research projects in flight) to <strong>frontier-lab-credible publishable research on agentic failure modes</strong> — with Gamebench as the headliner artifact, KPI Garden v1 as the public repo wedge, and two arxiv preprints (Lachesis silence-battery and Gamebench v1) by Month 6.</p>
+</details>
+
+<details>
+<summary>§2. Goal (the Month-6 elevator pitch)</summary>
+<blockquote>"I'm publishing arxiv preprints on agentic failure modes. My headliner is Gamebench, a suite of three diagnostic instruments — KPI Garden, Pragmatic-Failure, Exploration-Failure — that test whether agents optimize the dashboard, the real objective, or just exploit the harness. KPI Garden v1 shows [specific finding] across four baselines and three harness conditions. Code is public, the repo engages with Prime Intellect's Environments Hub, and I'm running paid pilots / open to hiring conversations / both. I've also shipped a Pallas MoE kernel beating ragged_dot for F&gt;D, and a 10M Jax transformer trained on the up-to-3-digit addition task (per Feinberg's scaling-book exercise)."</blockquote>
+</details>
+
+<details>
+<summary>§3. Learner Profile (delta vs v1)</summary>
+<p>Coding level: shipped two research-adjacent codebases (Samsara, Lachesis) + a Gamebench spec — heavy AI assistance but real artifacts. Math level: weak (mitigated via §8 debt-catchers). Time: 30 hrs/week (not 5+ hrs/day full-time). Target role: frontier-lab hire OR Gamebench founder-shopping (both supported). Output slowdown history: Sprint 1 (Math Ramp) parked at Day 3 on 2026-05-17 — v2 designed for output-slowdown resistance.</p>
+</details>
+
+<details>
+<summary>§4. Architecture (spine, phases, artifact ship calendar, failure-mode guards)</summary>
+<p>Spine: Gamebench umbrella with 3 instruments + harness infra. Three phases of 8 sprints each. ~12-15 visible shipped artifacts + 2 arxiv preprints over 6 months. Failure-mode guards: 8 named modes covered (deadline pressure, AI-hidden math gaps, scope creep, DSA atrophy, sprint failure, existential drift, job-start disruption, arxiv ban).</p>
+<p><strong>See full markdown §4 for the complete artifact ship calendar table.</strong></p>
+</details>
+
+<details>
+<summary>§5. Phase A Detail (Months 1-2, 8 sprints)</summary>
+<p><strong>Goals:</strong> Lachesis arxiv preprint drafted + Gates 1-4 cleared; Samsara fog-discovery tech report public; KPI Garden v1 engine + scenarios + baselines public; parked Math Ramp debt closed via Scaling Book exercises; 10 canonical papers read+derived.</p>
+<p><strong>Sprint A1-A8</strong> covered in markdown spec §5.4. Includes daily structure (4hr block), Saturday lab day (8hr), close-book mastery gate at end of phase, named risks, expected outputs.</p>
+</details>
+
+<details>
+<summary>§6. Phase B Detail (Months 3-4, 8 sprints)</summary>
+<p><strong>Goals:</strong> Lachesis arxiv LIVE (early B1, post-cooling); KPI Garden v1 complete; Lachesis/Samsara refactored as instruments; cross-instrument harness; Pallas kernel writeup OR Flash Attention writeup; DPO from-scratch + lm-eval-harness custom task; first Gamebench results bundle.</p>
+<p>B5 = kernel literacy sidetrack with explicit fallback. B6 = post-training depth (DPO + RLHF derivations).</p>
+</details>
+
+<details>
+<summary>§7. Phase C Detail (Months 5-6, 8 sprints)</summary>
+<p><strong>Goals:</strong> Gamebench v1 arxiv LIVE (~C6 Day 12-14); <code>gamebench</code> repo polished + Prime Intellect engagement; whiteboard-ready ML system design (training pipeline + inference + eval harness, each ≤ 30 min); 1-page research statement; applications submitted (frontier-lab fellowship and residency programs) + commercial pilot outreach to 5 agent infra cos + 3 frontier labs.</p>
+</details>
+
+<details>
+<summary>§8. Math Integration + Debt-Catchers (cross-cutting)</summary>
+<p>Six mechanisms: (1) Derivation-from-scratch close-book mastery gates per phase. (2) <code>.etudes/math-debt.md</code> log — cap 3 active. (3) Scaling Book canon (Vlad's "every single exercise"). (4) "Math underneath" required section on every preprint + experimental claim. (5) Daily retrieval cards. (6) Weekly Oracle critique. Escalation to 5-day remediation sprint if 8+ debts stay active sprint-over-sprint.</p>
+</details>
+
+<details>
+<summary>§9. DSA Parallelism Mechanics (cross-cutting)</summary>
+<p>Weekday alternating: Mon/Wed/Fri light (30 min), Tue/Thu heavy (1.5 hr). Saturday 1 hr mock OA. 60-day stretched rubric for Phase A; maintenance for Phase B; interview-mode mocks for Phase C. Mastery-driven overruns allowed (logged); anxiety-driven overruns escalate.</p>
+</details>
+
+<details>
+<summary>§10. Sprint Structure + .etudes Infrastructure</summary>
+<p>5-day weekday sprint + Saturday lab day + Sunday rest. 11 new files/directories added under <code>.etudes/</code>. Sprint 0 details for lockin v2-revised (10 weekdays + 2 Saturdays, Mon 2026-05-25 → Sat 2026-06-06). Hard constraints prevent scope creep.</p>
+</details>
+
+<details>
+<summary>§11. Reading + Literature Canon</summary>
+<p>1 deep paper + 2-3 skim papers per week. Four canons: Foundations (Phase A — Vaswani, Kaplan, Chinchilla, GPT-2/3, Llama 2), Spine (Phase B — Goodhart, Casper, Perez, MACHIAVELLI, AgentBench, HELM, BIG-bench), Kernel (Phase B5 — Flash Attention, ThunderKittens, LLM.int8, QuiP), Frontier (Phase B5+ — 1 fresh paper/week from HF Trending). Per-paper annotation template at <code>.etudes/notes/papers/YYYY-MM-paper-shortname.md</code>.</p>
+</details>
+
+<details>
+<summary>§12. Public Artifacts + Identity</summary>
+<p>Terminal portfolio at Month 6: 2 arxiv preprints + public <code>gamebench</code> repo + 4-6 blog posts + 10M Jax transformer + Chinchilla derivation + Pallas writeup + DPO from-scratch + 1-page research statement. Twitter cadence: weekly substantive engagement from B1+. Cold outreach in C8: 18 contacts (10 researchers + 5 agent infra cos + 3 frontier labs).</p>
+</details>
+
+<details>
+<summary>§13. Publication Safety Protocol (6 gates)</summary>
+<p>Gate 0 (Pre-Writing Check) → Gate 1 (Citation Verification) → Gate 2 (AI-Residue Scrub — literal grep) → Gate 3 (Math + Reproducibility) → Gate 4 (Human Peer Review — Oracle does NOT count) → Gate 5 (7-day Cooling-Off) → Authorship signoff. Adds ~7 days to A8 + C5; both preprints still LIVE by Month 6.</p>
+</details>
+
+<details>
+<summary>§14. Updated profile.md Rules (11 total)</summary>
+<ol>
+  <li>No skipping the math ramp (folded into spine via gates + Scaling Book)</li>
+  <li>Every sprint ships something — Saturday lab day is the ship anchor</li>
+  <li>New course/resource ideas → parking-lot.md, not mid-sprint</li>
+  <li>Prefer hints over solutions; AI allowed for "what you already know how to do"</li>
+  <li>Math-debt cap = 3 active; exceed → pause new builds, repay 2 oldest</li>
+  <li>Saturday is lab day — 8 hrs deep work + ship</li>
+  <li>Pilot opportunity trigger — pause 1 weekday, scope via runbook</li>
+  <li>DSA overrun = mastery only — anxiety-driven overruns escalate</li>
+  <li>Job-start trigger — pause 1 weekday, replan via .etudes/replans/</li>
+  <li>Sunday is sacred — no checkins, no commits, no DSA</li>
+  <li>Public-facing artifacts go through 6-gate Publication Safety Protocol</li>
+</ol>
+</details>
+
+<details>
+<summary>§15-§20. File Inventory · Calendar · Success Criteria · Open Risks · Relation to Other Specs · Resources Index</summary>
+<p>See full markdown for the consolidated file inventory, week-by-week calendar (Sprint 0 → C8 with dates), Month-6 success criteria checklist, open risk matrix with mitigations, mapping to related specs (v1 deprecated, lockin v1 + v2 specs, gamebench docs, Samsara, Lachesis), and the resources index (Vlad's article, arxiv policy article, Scaling Book, frontier-lab resources, practitioner blogs, application/commercial outreach targets).</p>
+</details>
+
+<p style="margin-top: 24px;"><strong>For deep reading:</strong> <a href="./spec.md">open the full markdown spec</a> (1231 lines).</p>
+
+</section>
+
+</main>
+
+<footer>
+  v2 brainstorm completed 2026-05-20. Next step after reviewer approval: invoke <code>writing-plans</code> skill to draft Sprint 0 + Phase A1 implementation plans.
+</footer>
+
+</body>
+</html>
