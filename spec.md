@@ -344,7 +344,7 @@ The other two instruments stay fully functional in the codebase and can become *
 | C3 | **Paper Draft v0.2 (Results + Discussion) + Additional Experiments** | Daily: results writeup; experiments Oracle critique surfaced; pattern-match Discussion sections of 3 similar papers | Paper draft v0.2; new experiments committed; Results figures finalized |
 | C4 | **Public Repo Polish + Prime Intellect Engagement** | Daily: README, examples, CI/CD, contributing guide; study what makes lm-eval-harness, BIG-bench, HELM widely adopted | Repo polished; Prime Intellect Environments Hub engagement (submission OR detailed issue/PR); pilot-offer example report stub |
 | C5 | **Paper Draft v1 + Gates 1-4 Cleared** | Daily: incorporate Oracle final critique; figure polish; abstract iteration. Days 4-5: Gates 1+2+3 cleared | Day 5: sent to human peer reviewer (Gate 4 starts); paper frozen; Gate 5 cooling-off starts |
-| C6 | **Interview-Ready: ML System Design + Gamebench Submission** | Daily: workatafrontierlab.com lessons + Chip Huyen ML Systems chapters; practice 1 whiteboard problem/day. Days 5-7: Gate 5 cooling-off finishes; Gates 1-3 fresh re-read | Saturday: **Gamebench arxiv submit (~C6 Days 12-14)**; 3 ML system design problems whiteboarded |
+| C6 | **Interview-Ready: ML System Design + Gamebench Submission** | Daily: **NeetCode System Design course (advanced)** + workatafrontierlab.com lessons + Chip Huyen ML Systems chapters; practice 1 whiteboard problem/day. Days 5-7: Gate 5 cooling-off finishes; Gates 1-3 fresh re-read | Saturday: **Gamebench arxiv submit (~C6 Days 12-14)**; 3 ML system design problems whiteboarded |
 | C7 | **Interview-Ready: Research Discussion** | Daily: prep to discuss your own paper at expert depth; 3 frontier-lab papers at expert depth; research statement draft | 1-page research statement final + 3 deep-paper-discussion notes |
 | C8 | **Application Push + Commercial Outreach + 6-Month Retro** | Daily: 2-3 applications/day + cold outreach to 10 researchers + 5 agent infra cos + 3 frontier labs | Applications submitted; commercial outreach trail started; 6-month retro; plan v3 for Months 7-12 |
 
@@ -382,7 +382,7 @@ By Phase C, math is being *used*, not *learned*:
 - Skill-demo package shared via researcher outreach (≥3 recipients)
 - 1-page research statement
 - 3 whiteboard problems passed + 3 research-discussion writeups
-- Applications submitted: frontier-lab fellowship and residency programs, 10 researcher cold outreaches
+- Applications submitted: a frontier-lab fellowship program (next cycle), a frontier-lab residency program, DeepMind, research-lab residency programs, 10 researcher cold outreaches
 - Commercial outreach: 5 agent infra cos + 3 frontier labs (pilot offer track)
 - Plan v3 (Months 7-12)
 
@@ -523,8 +523,8 @@ After any sprint miss / `off-sprint.md` log entry, the **next morning runs a 30-
 
 | Period | DSA budget | Source of content |
 |---|---|---|
-| Weekday (Mon-Fri) | ~30-45 min alternating light/heavy | Current Sprint 2 + stretched 60-day rubric, then maintenance |
-| Saturday | 1 hr (block 1 of lab day) | Mock OA per existing rubric schedule |
+| Weekday (Mon-Fri) | ~30-45 min alternating light/heavy | Current Sprint 2 + **NeetCode 150 roadmap** (intro → intermediate → advanced patterns), then maintenance |
+| Saturday | 1 hr (block 1 of lab day) | Mock OA per NeetCode roadmap milestones |
 | Sunday | 0 hrs | Rest |
 
 Weekly DSA total: ~5-6 hrs. Original 30-day rubric expected ~10 hrs/week — v2 pace is ~half. Deliberate tradeoff: DSA stays current without competing with agent-work spine.
@@ -541,17 +541,35 @@ Fri: DSA-light (30 min — flashcard pass + 1 easy from memory)
 
 No "miss recovery" rule — if you miss Monday's 30 min, you don't compensate Tuesday. Missed days are accepted.
 
-### 9.3 30-day rubric → 60-day stretched
+### 9.3 DSA progression: NeetCode 150 roadmap
 
-The existing 30-day rubric assumes ~10 hrs/week DSA. With ~5-6 hrs/week, the rubric stretches to 60 days at half pace. Same content; lands rubric-completion ~end Phase A.
+DSA work follows the **NeetCode 150 roadmap** (neetcode.io). 150 curated problems across 18 patterns, video-explained, progression-friendly. **User has NeetCode Pro lifetime** — every problem has a video solution + walkthrough.
+
+**Pattern progression (NeetCode roadmap order):**
+
+| Phase | Patterns | Problem count | Pace target |
+|---|---|---|---|
+| Phase A (Intro) | Arrays & Hashing (9), Two Pointers (5), Sliding Window (6), Stack (7), Binary Search (7), Linked List (11), Trees (15) | ~70 | ~9/week (alternating light/heavy supports this; Sprint 2 already covers Arrays & Hashing + Two Pointers) |
+| Phase B (Intermediate) | Heap / Priority Queue (7), Backtracking (9), Tries (3), Graphs (13), 1-D Dynamic Programming (12), Greedy (8), Intervals (6) | ~57 | ~7/week |
+| Phase C (Advanced) | Advanced Graphs (6), 2-D Dynamic Programming (11), Math & Geometry (8), Bit Manipulation (7) | ~32 | ~4/week + maintenance + mocks |
+
+**Problem-attempt protocol** (per problem):
+
+1. Read problem on neetcode.io (or LC); attempt 15-20 min before lookup
+2. If stuck: watch the NeetCode video (Pro unlocked) — focus on the *pattern recognition* and *invariant*, not just the code
+3. Re-implement from blank file after closing the video
+4. If timed out (>30 min total): mark for spaced-review and move on
+5. Same problem re-implementation in 7 days (spaced retrieval) — must complete cleanly in <60% of original time
+
+**File**: rubric content lives in `leetcode/30-day-rubric.md` (filename retained for app compatibility; content rewritten to NeetCode roadmap). Rename to `leetcode/neetcode-150-roadmap.md` happens in Sprint 0 Day 6 along with lockin's reference update.
 
 ### 9.4 Phase-by-phase DSA shape
 
 | Phase | DSA focus | Daily content source |
 |---|---|---|
-| Phase A | Complete the 60-day stretched rubric | `leetcode/30-day-rubric.md` |
-| Phase B | Maintenance + pattern coverage holes | 1 problem/day from weak pattern, rotating; Saturday mock OAs |
-| Phase C | Interview-mode mocks | 1-2 timed mock OAs per Saturday; weekday = rotation/retention |
+| Phase A | NeetCode 150 Intro patterns (Arrays/Hashing, Two Pointers, Sliding Window, Stack, BS, Linked List, Trees) — ~70 problems | `leetcode/30-day-rubric.md` (NeetCode roadmap content) |
+| Phase B | NeetCode 150 Intermediate (Heap, Backtracking, Tries, Graphs, 1-D DP, Greedy, Intervals) — ~57 problems | NeetCode roadmap continued; Saturday mock OAs from completed-pattern pool |
+| Phase C | NeetCode 150 Advanced (Advanced Graphs, 2-D DP, Math/Geo, Bit) — ~32 problems + maintenance + interview-mode mocks | Roadmap finish; 1-2 timed mock OAs per Saturday; weekday = rotation/retention |
 
 ### 9.5 Mock OA cadence
 
@@ -579,6 +597,20 @@ The existing 30-day rubric assumes ~10 hrs/week DSA. With ~5-6 hrs/week, the rub
 ### 9.8 Connection to "math underneath"
 
 Every Saturday mock OA → 1-paragraph "complexity underneath" reflection in `.etudes/notes/dsa-complexity-notes.md`. Recurrence relation, amortized cost, scaling. DSA practice has a hidden math dimension; surface it.
+
+### 9.9 System Design sprinkles (added per user feedback 2026-05-20)
+
+NeetCode System Design course (Pro-unlocked) is the primary SD resource for Phase C6. Before C6 lands, **1 SD video / week** is sprinkled in as ambient watching from Phase A onward:
+
+| Phase | SD cadence | Source |
+|---|---|---|
+| Phase A | 1 video / week (~15-20 min), Saturday closeout or Sunday-evening light | NeetCode SD course — start with intro (load balancers, caches, databases foundations) |
+| Phase B | 1 video / week, same slot | Continue intermediate SD topics (sharding, replication, message queues) + 1 ML-systems-adjacent talk (e.g., Workatafrontierlab.com when applicable) |
+| Phase C C6 | **Primary focus** (whole sprint) | NeetCode SD course advanced + `workatafrontierlab.com` lessons + Chip Huyen ML Systems chapters |
+
+The sprinkle is **ambient**, not gated. Missing a week is fine. Goal: by Phase C6, you've already built vocabulary (load balancer, CDN, caching tiers, sharding strategy, eventual consistency) so the deep work isn't your first exposure.
+
+Notes land in `.etudes/notes/system-design-videos.md` — 2-3 bullets per video (key idea + tradeoff + question raised).
 
 ---
 
@@ -793,13 +825,15 @@ Papers Gamebench preprint must engage with in Related Work:
 
 ### 11.7 Books (reference, not cover-to-cover)
 
-| Book | When |
+| Book / Course | When |
 |---|---|
 | Raschka, *Build a Large Language Model (From Scratch)* | Phase A reference |
 | Chip Huyen, *Designing Machine Learning Systems* | Phase B-C |
 | Chip Huyen, *AI Engineering* | Phase C |
 | Deisenroth/Faisal/Ong, *Mathematics for ML* | Math debt-repay reference |
 | Scaling Book (Vlad's prescription) | Phase A canon (every exercise) |
+| **NeetCode 150 roadmap** (neetcode.io; Pro lifetime owned) | Phase A-C DSA spine + video explanations |
+| **NeetCode System Design course** (Pro-unlocked) | Phase A+ ambient sprinkle (1 video/wk); Phase C6 primary |
 
 ### 11.8 Annotation system
 
@@ -1216,7 +1250,7 @@ By Month 6 (~2026-11-22):
 - lilianweng.github.io, karpathy.ai, vladfeinberg.com, huyenchip.com, jalammar.github.io, magazine.sebastianraschka.com, concurrencyfreaks.blogspot.com (Phase B5)
 
 ### Application targets (Phase C8)
-- frontier-lab fellowship programs (next cycle)
+- a frontier-lab fellowship program (next cycle)
 - a frontier-lab residency program
 - research-lab residency programs
 - Meta AI Residency
